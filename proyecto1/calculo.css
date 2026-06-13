@@ -1,0 +1,61 @@
+header{
+    display:flex;
+    max-width: 80%;
+    justify-content:center ;
+    padding-left: 10%;
+    
+}
+body{
+    
+    background-color: rgb(225, 225, 225);
+    
+  }
+.derecha{
+    clear: both;
+    margin-top: 25px;
+    width: 80%;
+    font-size: 16px;   
+}
+
+/*para la pagina de calculos*/
+.proteccion{
+    padding-left: 20%;
+    padding-right: 20%;
+    align-items: center;
+    justify-content: center;
+
+  }
+  /*para centrear el navbar*/
+  .container {
+    clear: both;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .lo{
+    margin-left: 20px;
+    width: 170px;
+    height: 105px; 
+}
+
+nav{
+    width: 20%;
+    clear: both;
+}
+section{
+    clear: both;
+    width: 80%;
+    margin-top: 3%;
+    justify-content: center;
+}
+.btn{
+   margin: 1.5% 0% 3% 0%;
+   border: none;
+   text-align: center;
+   font-size: 18px;
+   
+}
+.barra{
+    justify-content: end;
+  }

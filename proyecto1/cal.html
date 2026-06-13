@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="bootstrap/js/bootstrap.min.js"></script>
+</head>
+<body>
+    
+    <div class="proteccion">
+        <form id="calcular">
+            <h2>Datos del motor</h2>
+            <select class="form-select" id="motor">
+                <option value="" selected>Seleccionar</option>
+                <option value="mono">Motor monofásico</option>
+                <option value="tri">Motor trifásico</option>
+            </select><br>
+    
+            <label for="voltaje">Tensión Nominal</label>
+            <input type="number" id="voltaje" placeholder="V" required><br><br>
+    
+            <label for="potencia">Potencia Nominal</label>
+            <input type="number" id="potencia" placeholder="Kw" required><br><br>
+    
+            <label for="cofi">Coseno fi</label>
+            <input type="number" id="cofi" placeholder="Coseno fi" required><br><br>
+    
+            <label for="rend">Rendimiento</label>
+            <input type="number" id="rend" placeholder="%" required><br><br>
+    
+            <label for="efi">Eficiencia</label>
+            <input type="number" id="efi" placeholder="%" required>
+            <p>*0.85 en caso de no tener el dato</p><br><br>
+    
+            <button type="button" onclick="calcularProteccion()">Calcular</button>
+        </form>
+    
+        <div id="resultado" style="font-size: 1.5em; font-weight: bold; margin-top: 20px;"></div>
+    </div>
+    
+    <script>
+        //function calcularProteccion() 
+        function calcularProteccion() 
+        
+        {
+            console.log("Función llamada correctamente");
+
+                        const motor = document.getElementById("motor").value;
+                        const vol = parseFloat(document.getElementById("voltaje").value);
+                        const pot = parseFloat(document.getElementById("potencia").value);
+                        const cof = parseFloat(document.getElementById("cofi").value);
+                        const ren = parseFloat(document.getElementById("rend").value);
+                        const efi = parseFloat(document.getElementById("efi").value);
+                        let inom;
+
+                        if (!motor) {
+                                document.getElementById("resultado").innerText = "Por favor, selecciona el tipo de motor.";
+                                    return;
+                                }
+
+
+                        if (isNaN(vol) || isNaN(pot) || isNaN(cof) || isNaN(ren) || isNaN(efi)) {
+                            document.getElementById("resultado").innerText = "Por favor, ingresa todos los valores correctamente.";
+                            return;
+                        }
+
+                        // Calcular corriente nominal
+                        if (motor === "mono"    ) {
+                            inom= (pot * 1000) / (vol * cof * ren * efi);
+                        } else if (motor === "tri") {
+                            inom= (pot * 1000) / (Math.sqrt(3) * vol * ren * efi);
+                        }
+
+                        // Mostrar resultado
+                        document.getElementById("resultado").innerText = `La corriente calculada (inom) es: ${inom.toFixed(2)} A`;
+
+    }
+    </script>
+    
+    
+</body>
+</html>
